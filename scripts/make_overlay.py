@@ -56,7 +56,7 @@ DEFAULT_SRC = os.path.normpath(os.path.join(HERE, "..", "..", "_tdesktop_src"))
 BASE_REF = "270f160c6e5289a33a75b4e1290103fc1cecdd60"
 
 SERVER_HOST = "2.27.42.157"
-SERVER_PORT = 2398
+SERVER_PORT = 12463
 PUBLIC_BASE_URL = "http://xerogram.me"
 
 # Правки. Каждый `old` обязан встречаться в файле РОВНО ОДИН РАЗ: скрипт падает

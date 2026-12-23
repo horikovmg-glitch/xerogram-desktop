@@ -22,7 +22,7 @@ gramsrv/telesrv). Собирается на `windows-2022` из закреплё
 
 | Что | Где | Значение |
 |---|---|---|
-| Адрес DC | `mtproto/mtproto_dc_options.cpp` | `2.27.42.157:2398`, все DC 1–5 |
+| Адрес DC | `mtproto/mtproto_dc_options.cpp` | `2.27.42.157:12463`, все DC 1–5 |
 | Публичный RSA-ключ сервера | там же | берётся из `config/server-rsa-public.pem` (пара к `xerogram/keys/server_rsa.pem`) |
 | Имя приложения | `core/version.h` | `XeroGram Desktop` |
 | Имя exe | `Telegram/CMakeLists.txt` | `XeroGram.exe` |

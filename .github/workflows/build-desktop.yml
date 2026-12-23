@@ -72,9 +72,9 @@ env:
 
   # Наш сервер. Публичный ключ лежит в config/ и совпадает с приватным ключом
   # в томе server_state (xerogram/keys/server_rsa.pem); адрес DC — из overlay.
-  SERVER_INFO_URL: "http://2.27.42.157:2398/owpengram/server-info"
+  SERVER_INFO_URL: "http://2.27.42.157:12463/owpengram/server-info"
   APP_SERVER_HOST: "2.27.42.157"
-  APP_SERVER_PORT: "2398"
+  APP_SERVER_PORT: "12463"
 
   PREPARE_PATH: "Telegram/build/prepare/prepare.py"
 
