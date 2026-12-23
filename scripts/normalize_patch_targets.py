@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Normalize line endings of files touched by the desktop wallet patch.
 
-Earlier Python patch scripts write text with CRLF on Windows. The wallet
-layer patch is generated with LF, so `git apply` rejects those files even
-though their contents match. Normalize the affected files back to LF before
-applying the patch.
+The GitHub Windows checkout and the earlier Python patch scripts leave a mix
+of LF and CRLF files. The wallet layer patch is applied with git on Windows
+and requires the checked-out CRLF form for all affected files, so normalize
+each target to CRLF before applying it.
 """
 from pathlib import Path
 import sys
@@ -35,11 +35,11 @@ def main() -> None:
     for rel in FILES:
         path = root / rel
         data = path.read_bytes()
-        normalized = data.replace(b"\r\n", b"\n")
+        normalized = data.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
         if normalized != data:
             path.write_bytes(normalized)
             changed += 1
-            print("normalized", rel, data.count(b"\r\n"))
+            print("normalized-crlf", rel)
     print("normalized files:", changed)
 
 
