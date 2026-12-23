@@ -220,6 +220,7 @@ jobs:
           set -euo pipefail
           SRC="$GITHUB_WORKSPACE/TBuild/$REPO_NAME"
           PATCH="$GITHUB_WORKSPACE/patches/desktop-wallet-layer232.patch"
+          python scripts/normalize_patch_targets.py "$SRC"
           git -C "$SRC" apply --check "$PATCH"
           git -C "$SRC" apply "$PATCH"
           grep -q 'LAYER 232' "$SRC/Telegram/SourceFiles/mtproto/scheme/api.tl"
@@ -658,6 +659,7 @@ jobs:
           set -euo pipefail
           SRC="$GITHUB_WORKSPACE/TBuild/$REPO_NAME"
           PATCH="$GITHUB_WORKSPACE/patches/desktop-wallet-layer232.patch"
+          python scripts/normalize_patch_targets.py "$SRC"
           git -C "$SRC" apply --check "$PATCH"
           git -C "$SRC" apply "$PATCH"
           grep -q 'LAYER 232' "$SRC/Telegram/SourceFiles/mtproto/scheme/api.tl"
