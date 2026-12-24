@@ -224,6 +224,8 @@ jobs:
           git -C "$SRC" apply --check "$PATCH"
           git -C "$SRC" apply "$PATCH"
           grep -q 'LAYER 232' "$SRC/Telegram/SourceFiles/mtproto/scheme/api.tl"
+          python scripts/patch_export_wallet_actions.py "$SRC"
+          grep -q 'MTPDmessageActionNoPaidMessagesTokenUsed' "$SRC/Telegram/SourceFiles/export/data/export_data_types.cpp"
 
       - name: Use the XeroGram server RSA key.
         shell: bash
@@ -663,6 +665,8 @@ jobs:
           git -C "$SRC" apply --check "$PATCH"
           git -C "$SRC" apply "$PATCH"
           grep -q 'LAYER 232' "$SRC/Telegram/SourceFiles/mtproto/scheme/api.tl"
+          python scripts/patch_export_wallet_actions.py "$SRC"
+          grep -q 'MTPDmessageActionNoPaidMessagesTokenUsed' "$SRC/Telegram/SourceFiles/export/data/export_data_types.cpp"
 
       - name: Use the XeroGram server RSA key.
         shell: bash
