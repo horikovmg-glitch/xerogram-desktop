@@ -226,6 +226,7 @@ jobs:
           grep -q 'LAYER 232' "$SRC/Telegram/SourceFiles/mtproto/scheme/api.tl"
           python scripts/patch_export_wallet_actions.py "$SRC"
           grep -q 'MTPDmessageActionNoPaidMessagesTokenUsed' "$SRC/Telegram/SourceFiles/export/data/export_data_types.cpp"
+          grep -q 'PrepareErrorText<MTPDmessageActionNoPaidMessagesTokenUsed>' "$SRC/Telegram/SourceFiles/history/history_item.cpp"
 
       - name: Use the XeroGram server RSA key.
         shell: bash
@@ -667,6 +668,7 @@ jobs:
           grep -q 'LAYER 232' "$SRC/Telegram/SourceFiles/mtproto/scheme/api.tl"
           python scripts/patch_export_wallet_actions.py "$SRC"
           grep -q 'MTPDmessageActionNoPaidMessagesTokenUsed' "$SRC/Telegram/SourceFiles/export/data/export_data_types.cpp"
+          grep -q 'PrepareErrorText<MTPDmessageActionNoPaidMessagesTokenUsed>' "$SRC/Telegram/SourceFiles/history/history_item.cpp"
 
       - name: Use the XeroGram server RSA key.
         shell: bash
