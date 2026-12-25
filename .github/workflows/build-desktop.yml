@@ -227,6 +227,9 @@ jobs:
           python scripts/patch_export_wallet_actions.py "$SRC"
           grep -q 'MTPDmessageActionNoPaidMessagesTokenUsed' "$SRC/Telegram/SourceFiles/export/data/export_data_types.cpp"
           grep -q 'PrepareErrorText<MTPDmessageActionNoPaidMessagesTokenUsed>' "$SRC/Telegram/SourceFiles/history/history_item.cpp"
+          python scripts/patch_wallet_session_fixes.py "$SRC"
+          grep -q 'MTPDwalletTransactionPeerTelegramGift' "$SRC/Telegram/SourceFiles/wallet/wallet_session.cpp"
+          grep -q '_collectibles.end()' "$SRC/Telegram/SourceFiles/wallet/wallet_session.cpp"
 
       - name: Use the XeroGram server RSA key.
         shell: bash
@@ -669,6 +672,9 @@ jobs:
           python scripts/patch_export_wallet_actions.py "$SRC"
           grep -q 'MTPDmessageActionNoPaidMessagesTokenUsed' "$SRC/Telegram/SourceFiles/export/data/export_data_types.cpp"
           grep -q 'PrepareErrorText<MTPDmessageActionNoPaidMessagesTokenUsed>' "$SRC/Telegram/SourceFiles/history/history_item.cpp"
+          python scripts/patch_wallet_session_fixes.py "$SRC"
+          grep -q 'MTPDwalletTransactionPeerTelegramGift' "$SRC/Telegram/SourceFiles/wallet/wallet_session.cpp"
+          grep -q '_collectibles.end()' "$SRC/Telegram/SourceFiles/wallet/wallet_session.cpp"
 
       - name: Use the XeroGram server RSA key.
         shell: bash
